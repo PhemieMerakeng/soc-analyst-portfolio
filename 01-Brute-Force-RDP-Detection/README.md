@@ -47,14 +47,14 @@ Azure Portal → Free services → Virtual Machine → Create
 Resource group: rg-honeypot-lab
 VM name: NAS-net-vm
 Region: West US 2
-Image: Windows Server 2025 Datacenter: Azure Edition
+Image: Windows Server 2022 Datacenter: Azure Edition
 Size: Standard_B2ats_v2 (2 vCPU, 1 GiB RAM)
 Inbound port: RDP (3389) → Allow
 
 <img width="1366" height="590" alt="Screenshot (565)" src="https://github.com/user-attachments/assets/e41b9c79-0887-4a27-a25e-44483463ea9a" />
 
 
-The VM deployed with no public IP address assigned. This is a default behavior of the Free Services — a public IP isn't part of the free allocation and carries its own charge. Since a honeypot has to be internet-reachable to attract real attack traffic, I associated one manually after deployment:
+The VM deployed with no public IP address assigned. This is a default behavior of the Free Services, a public IP is not part of the free allocation and carries its own charge. Since a honeypot has to be internet-reachable to attract real attack traffic, I associated one manually after deployment:
 
 Azure Portal → VM → Networking → Network Interface → IP configurations → ipconfig1
 Public IP address → Associate → Create new
@@ -66,9 +66,11 @@ Assignment: Static
 
 I confirmed the inbound rule after deployment and deliberately kept exposure limited to port 3389, rather than opening the VM to all ports and protocols — full exposure isn't necessary to attract RDP brute-force traffic and unnecessarily increases the risk of the VM being compromised and repurposed.
 
-| Rule | Port | Protocol | Source | Action |
-| :--- | :--- | :--- | :--- | :--- |
-| RDP | 3389 | TCP | Any | Allow |
+Rule: RDP
+Port: 3389 
+PRotocol: TCP
+Source: Any
+Action: Allow
 
 <img width="1038" height="240" alt="Screenshot (566)" src="https://github.com/user-attachments/assets/cafc2ac8-5e04-4131-a28d-e8cc5719f1a1" />
 
